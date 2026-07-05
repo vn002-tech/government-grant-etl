@@ -27,7 +27,7 @@ class PipelineOrchestrator:
         self.profiler = DataProfiler()
         self.cleaner = DataCleaner()
         self.validator = ValidatorEngine([
-            # Adjusted based on standard mapping keys if we validate post-mapping, 
+            # Adjusted based on standard mapping keys if we validate post-mapping,
             # but usually we validate pre-mapping or during. Let's do a light validation.
             RequiredColumnsValidator(['NAMA LEMBAGA', 'KABUPATEN']),
             DuplicateValidator(['NAMA LEMBAGA'])
@@ -39,7 +39,7 @@ class PipelineOrchestrator:
         self.reporter = ReportGenerator()
         self.dashboard_gen = DashboardDataGenerator()
 
-    @benchmark
+    @benchmark()
     def run(self):
         """Executes the complete ETL pipeline for all sheets."""
         logger.info(f"Starting ETL pipeline for {self.file_path}")
@@ -47,25 +47,25 @@ class PipelineOrchestrator:
             dataframes = self.loader.load_all()
             for sheet_name, df in dataframes.items():
                 logger.info(f"Processing sheet: {sheet_name}")
-                
+
                 profile_res = self.profiler.profile(df, sheet_name)
                 df_clean = self.cleaner.clean(df)
-                
-                # In a real scenario, we might break if validation fails, 
+
+                # In a real scenario, we might break if validation fails,
                 # but we continue here for demonstration.
                 self.validator.run(df_clean)
-                
+
                 df_masked = self.masker.mask(df_clean)
                 df_mapped = self.mapper.map_columns(df_masked)
                 df_transformed = self.transformer.transform(df_mapped)
-                
+
                 # Generate Reports & Dashboards
                 self.reporter.generate_summary(df_transformed, f"summary_{sheet_name}.xlsx")
                 self.dashboard_gen.generate_datasets(df_transformed)
-                
+
                 # Load to DB (Optional, assuming local postgres is running, might fail if not configured)
                 # self.db.load_dataframe(df_transformed, f"grant_proposals_{sheet_name.lower().replace(' ', '_')}")
-                
+
             logger.info("ETL pipeline completed successfully.")
         except Exception as e:
             logger.error(f"ETL pipeline failed: {str(e)}", exc_info=True)
