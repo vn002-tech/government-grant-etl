@@ -1,0 +1,14 @@
+﻿[project]
+name = "grant-proposal-etl"
+version = "0.1.0"
+description = "Enterprise Data Engineering ETL Pipeline for Grant Proposals"
+authors = [{name = "Data Engineer"}]
+requires-python = ">=3.13"
+dependencies = [
+    "pandas",
+    "sqlalchemy",
+    "psycopg2-binary"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

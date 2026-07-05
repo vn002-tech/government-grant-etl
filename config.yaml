@@ -1,0 +1,22 @@
+# Grant Proposal ETL Pipeline Configuration
+
+# Data Quality Thresholds & Weights
+quality:
+  threshold: 90
+  weights:
+    completeness: 30
+    consistency: 20
+    validity: 20
+    duplicate: 15
+    null: 15
+
+# Reporting Configurations
+reporting:
+  format: "xlsx"
+  include_samples: true
+  sample_size: 100
+
+# Pipeline Settings
+pipeline:
+  log_level: "INFO"
+  batch_size: 1000

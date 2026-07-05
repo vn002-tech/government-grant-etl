@@ -1,0 +1,5 @@
+CREATE TABLE jenis_lembaga (
+    jenis_id SERIAL PRIMARY KEY,
+    nama_jenis VARCHAR(100) UNIQUE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

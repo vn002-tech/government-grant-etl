@@ -1,0 +1,6 @@
+CREATE TABLE kabupaten (
+kabupaten_id SERIAL PRIMARY KEY,
+nama_kabupaten VARCHAR (100) NOT NULL,
+provinsi VARCHAR(100) NOT NULL,
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
