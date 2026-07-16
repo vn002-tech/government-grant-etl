@@ -4,6 +4,7 @@ T = CONFIG.theme
 
 # ── Colour helpers ────────────────────────────────────────────────────────────
 
+
 def score_to_color(score: float) -> str:
     """Map a 0-100 quality/completeness score to a semantic hex colour.
 
@@ -29,12 +30,12 @@ def status_to_color(status: str) -> str:
     * WARNING, SKIPPED            → warning amber
     * anything else               → info blue
     """
-    s = (status or '').upper()
-    if s in ('SUCCESS', 'PASS', 'CONNECTED'):
+    s = (status or "").upper()
+    if s in ("SUCCESS", "PASS", "CONNECTED"):
         return T.success
-    if s in ('FAILED', 'FAIL', 'ERROR', 'DISCONNECTED'):
+    if s in ("FAILED", "FAIL", "ERROR", "DISCONNECTED"):
         return T.danger
-    if s in ('WARNING', 'SKIPPED'):
+    if s in ("WARNING", "SKIPPED"):
         return T.warning
     return T.info
 
@@ -47,22 +48,22 @@ def gradient(value: float, low: float = 0, high: float = 100) -> str:
     """
     ratio = max(0.0, min(1.0, (value - low) / (high - low) if high > low else 0.0))
     r = int(220 * (1 - ratio) + 22 * ratio)
-    g = int(38  * (1 - ratio) + 163 * ratio)
-    b = int(38  * (1 - ratio) + 74  * ratio)
-    return f'rgb({r},{g},{b})'
+    g = int(38 * (1 - ratio) + 163 * ratio)
+    b = int(38 * (1 - ratio) + 74 * ratio)
+    return f"rgb({r},{g},{b})"
 
 
 # ── Categorical palette ───────────────────────────────────────────────────────
 
 PALETTE: list[str] = [
-    '#2563EB',  # primary blue
-    '#0EA5E9',  # info cyan
-    '#16A34A',  # success green
-    '#F59E0B',  # warning amber
-    '#DC2626',  # danger red
-    '#7C3AED',  # violet
-    '#DB2777',  # pink
-    '#059669',  # teal
-    '#D97706',  # orange
-    '#4F46E5',  # indigo
+    "#2563EB",  # primary blue
+    "#0EA5E9",  # info cyan
+    "#16A34A",  # success green
+    "#F59E0B",  # warning amber
+    "#DC2626",  # danger red
+    "#7C3AED",  # violet
+    "#DB2777",  # pink
+    "#059669",  # teal
+    "#D97706",  # orange
+    "#4F46E5",  # indigo
 ]

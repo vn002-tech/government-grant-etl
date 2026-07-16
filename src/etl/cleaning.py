@@ -2,7 +2,6 @@
 Data cleaning and normalization module.
 """
 
-
 import pandas as pd
 
 from src.core.logger import get_logger

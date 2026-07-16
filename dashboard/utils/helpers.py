@@ -25,7 +25,7 @@ def load_json_safe(path: Path) -> Any:
     unreadable, or contains invalid JSON.
     """
     try:
-        with open(path, 'r', encoding='utf-8') as f:
+        with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
     except Exception:
         return None
@@ -36,7 +36,7 @@ def clamp(value: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, value))
 
 
-def latest_by_timestamp(records: list, key: str = 'timestamp') -> Optional[dict]:
+def latest_by_timestamp(records: list, key: str = "timestamp") -> Optional[dict]:
     """Return the record with the lexicographically greatest *key* value.
 
     Falls back to the last element when the key is absent or comparison
@@ -45,6 +45,6 @@ def latest_by_timestamp(records: list, key: str = 'timestamp') -> Optional[dict]
     if not records:
         return None
     try:
-        return max(records, key=lambda x: x.get(key, ''))
+        return max(records, key=lambda x: x.get(key, ""))
     except Exception:
         return records[-1]

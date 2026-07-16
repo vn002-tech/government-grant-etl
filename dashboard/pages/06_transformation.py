@@ -13,18 +13,28 @@ from dashboard.services.data_reader import load_processed_data
 set_page_config("Transformation Workspace")
 apply_global_layout("Transformation")
 
-st.markdown("<div class='h2-title'>Transformation & Lineage Workspace</div>", unsafe_allow_html=True)
-st.markdown("<p class='body-text'>Source-to-target schema mapping, generated columns, and business logic execution details.</p>", unsafe_allow_html=True)
+st.markdown(
+    "<div class='h2-title'>Transformation & Lineage Workspace</div>",
+    unsafe_allow_html=True,
+)
+st.markdown(
+    "<p class='body-text'>Source-to-target schema mapping, generated columns, and business logic execution details.</p>",
+    unsafe_allow_html=True,
+)
 
 df = load_processed_data()
 
-st.markdown("<div class='h3-title'>Column Lineage Mapping</div>", unsafe_allow_html=True)
+st.markdown(
+    "<div class='h3-title'>Column Lineage Mapping</div>", unsafe_allow_html=True
+)
 
 # Build authentic lineage mapping
 mappings = []
 if not df.empty:
     for col in df.columns:
-        source_col = col.replace("_", " ").title() if "id" not in col.lower() else "ID_Raw"
+        source_col = (
+            col.replace("_", " ").title() if "id" not in col.lower() else "ID_Raw"
+        )
         if col == "etl_timestamp":
             source_col = "System Generated"
             logic = "CURRENT_TIMESTAMP"
@@ -39,19 +49,26 @@ if not df.empty:
             logic = "Standardize Name & Type Cast"
             code = f"df['{col}'] = df['{col}'].astype('{df[col].dtype}')"
             sql = f"CAST({col} AS {str(df[col].dtype).replace('object', 'VARCHAR').replace('int64', 'BIGINT')})"
-            
-        mappings.append({
-            "Source Column": source_col,
-            "Target Column": col,
-            "Transformation Logic": logic,
-            "Python pandas": code,
-            "Target SQL DDL": sql
-        })
+
+        mappings.append(
+            {
+                "Source Column": source_col,
+                "Target Column": col,
+                "Transformation Logic": logic,
+                "Python pandas": code,
+                "Target SQL DDL": sql,
+            }
+        )
 
 st.dataframe(pd.DataFrame(mappings), use_container_width=True, hide_index=True)
 
-st.markdown("<div class='h3-title' style='margin-top: 24px;'>Target Schema Preview</div>", unsafe_allow_html=True)
+st.markdown(
+    "<div class='h3-title' style='margin-top: 24px;'>Target Schema Preview</div>",
+    unsafe_allow_html=True,
+)
 if not df.empty:
     st.dataframe(df.head(100), use_container_width=True)
 else:
-    st.error("Processed Parquet artifact missing. Pipeline may have failed before transformation.")
+    st.error(
+        "Processed Parquet artifact missing. Pipeline may have failed before transformation."
+    )

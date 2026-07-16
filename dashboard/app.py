@@ -11,4 +11,7 @@ from dashboard.components.layout import set_page_config, apply_global_layout
 set_page_config("Grant Proposal ETL Workspace")
 apply_global_layout("Overview")
 
-st.markdown("<div style='font-size: 16px; margin-top: 24px; color: var(--text-muted);'>Please select an operational view from the Workspace sidebar to begin.</div>", unsafe_allow_html=True)
+st.markdown(
+    "<div style='font-size: 16px; margin-top: 24px; color: var(--text-muted);'>Please select an operational view from the Workspace sidebar to begin.</div>",
+    unsafe_allow_html=True,
+)

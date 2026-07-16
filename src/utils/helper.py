@@ -16,7 +16,7 @@ from src.core.logger import get_logger
 logger = get_logger(__name__)
 
 
-def benchmark(stage_name: str = None):
+def benchmark(stage_name: str | None = None):
     """
     Decorator to benchmark execution time, CPU, and memory usage.
     Outputs metrics to JSON files for Dashboard consumption.

@@ -12,7 +12,7 @@ logger = get_logger(__name__)
 
 
 class DataMapper:
-    def __init__(self, mapping_dict: Dict[str, str] = None):
+    def __init__(self, mapping_dict: Dict[str, str] | None = None):
         # Default fallback mapping based on common variations
         self.mapping_dict = {k.upper(): v for k, v in (mapping_dict or {}).items()}
 

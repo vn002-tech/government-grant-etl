@@ -2,14 +2,16 @@ import streamlit as st
 from pathlib import Path
 from dashboard.components.sidebar import render_sidebar
 
+
 def set_page_config(title: str = "ETL Workspace") -> None:
     """Must be the first Streamlit command in every page."""
     st.set_page_config(
         page_title=title,
         page_icon="🧊",
         layout="wide",
-        initial_sidebar_state="expanded"
+        initial_sidebar_state="expanded",
     )
+
 
 def render_global_header(current_page: str = "Overview") -> None:
     """Renders the workspace global header with breadcrumbs and deployment metadata."""
@@ -37,16 +39,18 @@ def render_global_header(current_page: str = "Overview") -> None:
     """
     st.markdown(header_html, unsafe_allow_html=True)
 
+
 def apply_global_layout(current_page: str = "Overview") -> None:
     """Injects global CSS and renders sidebar."""
-    css_file = Path(__file__).resolve().parent.parent / 'assets' / 'style.css'
+    css_file = Path(__file__).resolve().parent.parent / "assets" / "style.css"
     if css_file.exists():
-        with open(css_file, 'r', encoding='utf-8') as f:
-            st.markdown(f'<style>{f.read()}</style>', unsafe_allow_html=True)
-    
+        with open(css_file, "r", encoding="utf-8") as f:
+            st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+
     # Hide default streamlit padding at the top since we use a custom header
     # Also hide the default Streamlit sidebar navigation
-    st.markdown("""
+    st.markdown(
+        """
         <style>
                .block-container {
                     padding-top: 3rem;
@@ -56,7 +60,9 @@ def apply_global_layout(current_page: str = "Overview") -> None:
                     display: none;
                 }
         </style>
-        """, unsafe_allow_html=True)
+        """,
+        unsafe_allow_html=True,
+    )
 
     render_sidebar()
     render_global_header(current_page)

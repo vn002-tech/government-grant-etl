@@ -13,7 +13,7 @@ logger = get_logger(__name__)
 
 
 class DataMasker:
-    def __init__(self, columns_to_mask: List[str] = None):
+    def __init__(self, columns_to_mask: List[str] | None = None):
         if columns_to_mask is None:
             # Explicitly target user requested columns
             columns_to_mask = [

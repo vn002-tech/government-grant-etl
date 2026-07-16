@@ -23,7 +23,7 @@ class LineageTracker:
         stage: str,
         input_rows: int,
         output_rows: int,
-        additional_meta: dict = None,
+        additional_meta: dict | None = None,
     ):
         """
         Logs lineage for a specific stage of the ETL pipeline.

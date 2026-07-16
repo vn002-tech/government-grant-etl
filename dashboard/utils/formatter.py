@@ -7,13 +7,13 @@ def fmt_number(value: Optional[Union[int, float]], decimals: int = 0) -> str:
     Returns ``'-'`` for ``None`` or any non-numeric input.
     """
     if value is None:
-        return '-'
+        return "-"
     try:
         if decimals == 0:
-            return f'{int(value):,}'
-        return f'{float(value):,.{decimals}f}'
+            return f"{int(value):,}"
+        return f"{float(value):,.{decimals}f}"
     except (TypeError, ValueError):
-        return '-'
+        return "-"
 
 
 def fmt_duration(seconds: Optional[float]) -> str:
@@ -23,19 +23,19 @@ def fmt_duration(seconds: Optional[float]) -> str:
     Returns ``'-'`` for ``None`` or non-numeric input.
     """
     if seconds is None:
-        return '-'
+        return "-"
     try:
         s = float(seconds)
         if s < 0.001:
-            return '<1 ms'
+            return "<1 ms"
         if s < 1:
-            return f'{s * 1000:.0f} ms'
+            return f"{s * 1000:.0f} ms"
         if s < 60:
-            return f'{s:.2f} s'
+            return f"{s:.2f} s"
         m = int(s // 60)
-        return f'{m}m {s % 60:.0f}s'
+        return f"{m}m {s % 60:.0f}s"
     except (TypeError, ValueError):
-        return '-'
+        return "-"
 
 
 def fmt_percentage(value: Optional[float], decimals: int = 1) -> str:
@@ -44,11 +44,11 @@ def fmt_percentage(value: Optional[float], decimals: int = 1) -> str:
     Returns ``'-'`` for ``None`` or non-numeric input.
     """
     if value is None:
-        return '-'
+        return "-"
     try:
-        return f'{float(value):.{decimals}f}%'
+        return f"{float(value):.{decimals}f}%"
     except (TypeError, ValueError):
-        return '-'
+        return "-"
 
 
 def fmt_memory(mb: Optional[float]) -> str:
@@ -58,14 +58,14 @@ def fmt_memory(mb: Optional[float]) -> str:
     Returns ``'-'`` for ``None`` or non-numeric input.
     """
     if mb is None:
-        return '-'
+        return "-"
     try:
         v = float(mb)
         if v >= 1024:
-            return f'{v / 1024:.1f} GB'
-        return f'{v:.0f} MB'
+            return f"{v / 1024:.1f} GB"
+        return f"{v:.0f} MB"
     except (TypeError, ValueError):
-        return '-'
+        return "-"
 
 
 def fmt_rows(value: Optional[int]) -> str:
@@ -74,19 +74,19 @@ def fmt_rows(value: Optional[int]) -> str:
     Returns ``'-'`` for ``None`` or non-numeric input.
     """
     if value is None:
-        return '-'
+        return "-"
     try:
         v = int(value)
         if v >= 1_000_000:
-            return f'{v / 1_000_000:.1f}M'
+            return f"{v / 1_000_000:.1f}M"
         if v >= 1_000:
-            return f'{v / 1_000:.1f}K'
+            return f"{v / 1_000:.1f}K"
         return str(v)
     except (TypeError, ValueError):
-        return '-'
+        return "-"
 
 
-def fmt_currency(value: Optional[float], symbol: str = 'Rp') -> str:
+def fmt_currency(value: Optional[float], symbol: str = "Rp") -> str:
     """Format a Rupiah (or other) currency value.
 
     Uses Indonesian short-form suffixes:
@@ -97,16 +97,16 @@ def fmt_currency(value: Optional[float], symbol: str = 'Rp') -> str:
     Returns ``'-'`` for ``None`` or non-numeric input.
     """
     if value is None:
-        return '-'
+        return "-"
     try:
         v = float(value)
         if v >= 1_000_000_000:
-            return f'{symbol} {v / 1_000_000_000:.2f} M'
+            return f"{symbol} {v / 1_000_000_000:.2f} M"
         if v >= 1_000_000:
-            return f'{symbol} {v / 1_000_000:.2f} Jt'
-        return f'{symbol} {v:,.0f}'
+            return f"{symbol} {v / 1_000_000:.2f} Jt"
+        return f"{symbol} {v:,.0f}"
     except (TypeError, ValueError):
-        return '-'
+        return "-"
 
 
 def fmt_timestamp(ts: Optional[str]) -> str:
@@ -116,11 +116,12 @@ def fmt_timestamp(ts: Optional[str]) -> str:
     Returns ``'-'`` for falsy input.
     """
     if not ts:
-        return '-'
+        return "-"
     try:
         from datetime import datetime
+
         dt = datetime.fromisoformat(str(ts))
-        return dt.strftime('%Y-%m-%d %H:%M:%S')
+        return dt.strftime("%Y-%m-%d %H:%M:%S")
     except Exception:
         return str(ts)
 
@@ -133,7 +134,7 @@ def fmt_score_color(score: float) -> str:
     * <  85 → danger red
     """
     if score >= 95:
-        return '#16A34A'
+        return "#16A34A"
     if score >= 85:
-        return '#F59E0B'
-    return '#DC2626'
+        return "#F59E0B"
+    return "#DC2626"
