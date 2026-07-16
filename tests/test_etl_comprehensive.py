@@ -100,7 +100,7 @@ def test_excel_loader(tmp_path):
 
     try:
         loader.load_sheet("Sheet1")
-    except:
+    except Exception:
         pass
 
 

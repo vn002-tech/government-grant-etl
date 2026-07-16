@@ -4,6 +4,7 @@ Helper utilities including JSON-based performance benchmarking.
 
 import json
 import time
+import os
 from datetime import datetime
 from functools import wraps
 
@@ -27,11 +28,10 @@ def benchmark(stage_name: str = None):
             bench_dir = settings.PROJECT_ROOT / "benchmark"
             bench_dir.mkdir(parents=True, exist_ok=True)
 
-            process = psutil.Process()
+            process = psutil.Process(os.getpid())
             # Reset CPU times for accurate measurement
             process.cpu_percent()
 
-            mem_before = process.memory_info().rss / (1024 * 1024)  # MB
             start_time = time.time()
 
             result = func(*args, **kwargs)
@@ -68,7 +68,9 @@ def benchmark(stage_name: str = None):
                     try:
                         data = json.load(f)
                     except Exception as e:
-                        logger.warning(f"Failed to load previous run metrics from {bench_file}: {e}")
+                        logger.warning(
+                            f"Failed to load previous run metrics from {bench_file}: {e}"
+                        )
 
             data.append(metric)
             with open(bench_file, "w", encoding="utf-8") as f:

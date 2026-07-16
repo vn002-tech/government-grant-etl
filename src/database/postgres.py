@@ -3,10 +3,8 @@ PostgreSQL database interactions using SQLAlchemy.
 """
 
 import pandas as pd
-from sqlalchemy import create_engine
 from sqlalchemy.exc import SQLAlchemyError
 
-from src.config.settings import settings
 from src.core.exceptions import DatabaseError
 from src.core.logger import get_logger
 from src.database.connection import get_engine
