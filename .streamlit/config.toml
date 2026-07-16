@@ -1,0 +1,8 @@
+[server]
+headless = false
+port = 8501
+
+[runner]
+# Add project root to sys.path so 'dashboard' package resolves
+# regardless of where streamlit is invoked from
+postScriptHooks = []

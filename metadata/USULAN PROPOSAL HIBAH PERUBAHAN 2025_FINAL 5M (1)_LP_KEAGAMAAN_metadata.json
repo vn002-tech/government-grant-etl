@@ -1,0 +1,31 @@
+{
+    "sheet_name": "LP KEAGAMAAN",
+    "header_row_index": 2,
+    "column_count": 21,
+    "row_count": 189,
+    "import_date": "2026-07-07T23:16:06.770704",
+    "version": "1.0",
+    "columns": [
+        "NO.",
+        "NAMA LEMBAGA",
+        "ALAMAT  LEMBAGA",
+        "TANGGAL PROPOSAL",
+        "DESA",
+        "KECAMATAN",
+        "KABUPATEN",
+        "NAMA KEPALA LEMBAGA / PENGASUH",
+        "NO HP KEPALA",
+        "KEGUNAAN",
+        "RAB",
+        "REKOMENDASI KEMENAG",
+        "PROFIL",
+        "SUSUNAN PENGURUS",
+        "SURAT DOMISILI LURAH&CAMAT",
+        "IJIN OPERASIONAL / SIMAS",
+        "NO IJIN OPERASIONAL",
+        "TGL IJIN OPERASIONAL",
+        "KET",
+        "USULAN",
+        "Unnamed: 20"
+    ]
+}

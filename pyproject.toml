@@ -1,4 +1,4 @@
-﻿[project]
+[project]
 name = "grant-proposal-etl"
 version = "0.1.0"
 description = "Enterprise Data Engineering ETL Pipeline for Grant Proposals"
@@ -7,8 +7,13 @@ requires-python = ">=3.13"
 dependencies = [
     "pandas",
     "sqlalchemy",
-    "psycopg2-binary"
+    "psycopg2-binary",
+    "cryptography"
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.mypy]
+mypy_path = "src"
+explicit_package_bases = true

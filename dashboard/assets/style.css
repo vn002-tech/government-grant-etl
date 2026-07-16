@@ -1,0 +1,237 @@
+/* Enterprise Data Workspace Theme */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Brand Colors */
+    --primary: #1E293B;      /* Slate 800 */
+    --accent: #3B82F6;       /* Blue 500 */
+    
+    /* Functional Colors */
+    --success: #059669;      /* Emerald 600 */
+    --success-bg: #ECFDF5;
+    --warning: #D97706;      /* Amber 600 */
+    --danger: #DC2626;       /* Red 600 */
+    
+    /* Grays */
+    --gray-50: #F8FAFC;
+    --gray-100: #F1F5F9;
+    --gray-200: #E2E8F0;
+    --gray-300: #CBD5E1;
+    --gray-500: #64748B;
+    --gray-700: #334155;
+    --gray-900: #0F172A;
+
+    /* Theme Tokens */
+    --background: #FAFAFA;
+    --surface: #FFFFFF;
+    --border: #E2E8F0;
+    --text-main: #0F172A;
+    --text-muted: #64748B;
+    
+    /* Scales */
+    --radius: 6px;
+    --sp-4: 4px;
+    --sp-8: 8px;
+    --sp-16: 16px;
+    --sp-24: 24px;
+    --sp-32: 32px;
+    --sp-48: 48px;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif !important;
+    background-color: var(--background) !important;
+    color: var(--text-main) !important;
+}
+
+/* Base Streamlit App Constraints */
+.stApp {
+    background-color: var(--background);
+}
+.main .block-container {
+    max-width: 1440px;
+    padding-top: 1rem;
+}
+
+/* Sidebar styling */
+section[data-testid="stSidebar"] {
+    background-color: var(--gray-50) !important;
+    border-right: 1px solid var(--border);
+    min-width: 220px !important;
+    max-width: 220px !important;
+}
+section[data-testid="stSidebar"] .stMarkdown {
+    color: var(--text-main);
+}
+
+/* Typography Hierarchy */
+h1, .h1-title {
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    color: var(--text-main) !important;
+    margin-bottom: var(--sp-8) !important;
+    letter-spacing: -0.02em;
+}
+h2, .h2-title {
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    color: var(--text-main) !important;
+    margin-bottom: var(--sp-16) !important;
+    letter-spacing: -0.01em;
+}
+h3, .h3-title {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: var(--text-main) !important;
+    margin-bottom: var(--sp-8) !important;
+}
+.body-text {
+    font-size: 13px;
+    color: var(--text-main);
+}
+.caption-text {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Workspace Panels */
+.workspace-panel {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: var(--sp-24);
+    margin-bottom: var(--sp-16);
+}
+
+/* Pipeline Node Graph Horizontal */
+.pipeline-graph {
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    padding: var(--sp-16) 0;
+    gap: 8px;
+}
+.pipeline-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-12) var(--sp-16);
+    min-width: 110px;
+}
+.pipeline-node .node-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+.pipeline-node .node-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.pipeline-connector {
+    color: var(--gray-300);
+    font-size: 12px;
+}
+
+/* Global Header */
+.global-header {
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-16) var(--sp-24);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: var(--sp-24);
+}
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--sp-8);
+}
+.breadcrumbs {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+}
+.breadcrumbs .current {
+    font-weight: 600;
+    color: var(--text-main);
+}
+.environment-badges {
+    display: flex;
+    gap: var(--sp-8);
+    align-items: center;
+}
+.badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--gray-50);
+    color: var(--text-muted);
+}
+.badge.prod {
+    background: var(--success-bg);
+    color: var(--success);
+    border-color: #A7F3D0;
+}
+
+/* Activity Feed */
+.activity-feed {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-12);
+}
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-12);
+    font-size: 13px;
+}
+.activity-time {
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    min-width: 45px;
+}
+.activity-content {
+    color: var(--text-main);
+}
+.activity-meta {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+/* Logo Block */
+.logo-block {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    margin-bottom: var(--sp-24);
+}
+.logo-icon {
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+.logo-text {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-main);
+}

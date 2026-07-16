@@ -1,0 +1,8 @@
+{
+    "dataset": "Test_Dataset",
+    "stage": "load_test",
+    "input_rows": 4,
+    "output_rows": 4,
+    "removed_rows": 0,
+    "timestamp": "2026-07-05T21:54:18.689405"
+}

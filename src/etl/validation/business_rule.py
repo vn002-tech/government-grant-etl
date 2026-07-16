@@ -1,11 +1,14 @@
 """
 Business Rule Validation.
 """
+
 import pandas as pd
+
 from src.core.logger import get_logger
 from src.etl.validation import BaseValidator
 
 logger = get_logger(__name__)
+
 
 class BusinessRuleValidator(BaseValidator):
     def __init__(self):

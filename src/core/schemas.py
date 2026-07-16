@@ -1,9 +1,10 @@
 """
 Data classes or models representing expected data structures.
 """
+
 from dataclasses import dataclass
-from typing import Dict, Any, Optional
 from datetime import datetime
+
 
 @dataclass
 class DatasetMetadata:
@@ -13,6 +14,7 @@ class DatasetMetadata:
     row_count: int
     import_date: datetime
     version: str
+
 
 @dataclass
 class ProfilingResult:
