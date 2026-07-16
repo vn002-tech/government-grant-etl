@@ -49,30 +49,6 @@ This project strictly adheres to Senior Data Engineering best practices:
 └── ...                     # Dockerfile, docker-compose.yml, pipeline.yml
 ```
 
-## Installation
-
-1. **Clone & Setup**:
-   ```bash
-   git clone <repo>
-   cd grant-etl
-   cp .env.example .env
-   ```
-
-2. **Docker Orchestration**:
-   ```bash
-   docker-compose up -d
-   ```
-   *This spins up PostgreSQL (with a persisted volume) and the Streamlit Dashboard (Port 8501).*
-
-## Quick Start
-
-Execute the complete pipeline locally:
-```bash
-python src/etl/orchestrator.py
-```
-
-Check your dashboard at `http://localhost:8501`.
-
 ## Pipeline Workflow
 
 RAW Excel -> Metadata Extraction -> Pandas Load -> Profiling -> Validation Engine -> Masking (PII) -> Mapping -> Transformation -> Parquet Generation -> PostgreSQL Transactional Load.
